@@ -1,12 +1,12 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
-
+import { COFFEE_REPOSITORY_TOKEN } from './domain/interfaces/coffee.repository.token';
 import { routes } from './app.routes';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { CoffeeService } from './infrastructure/coffee.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(routes), provideClientHydration(withEventReplay())
+    provideRouter(routes),
+    { provide: COFFEE_REPOSITORY_TOKEN, useClass: CoffeeService}
   ]
 };

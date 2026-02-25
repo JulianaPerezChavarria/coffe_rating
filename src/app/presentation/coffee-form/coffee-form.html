@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Agregar Café</h2>
+        <form [formGroup]="coffeeForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="name">Nombre:</label>
+                <input id="name" type="text" formControlName="name" placeholder="Ej: Espresso">
+
+                <div class="error" *ngIf="coffeeForm.get('name')?.invalid && coffeeForm.get('name')?.touched">
+                    El nombre es obligatorio
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="type">Tipo:</label>
+                <input id="type" type="text" formControlName="type" placeholder="Ej: Arábica">
+
+                <div class="error" *ngIf="coffeeForm.get('type')?.invalid && coffeeForm.get('type')?.touched">
+                    El tipo es obligatorio
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="rating">Rating:</label>
+                <input id="rating" type="number" formControlName="rating" min="1" max="5">
+
+                <div class="error" *ngIf="coffeeForm.get('rating')?.invalid && coffeeForm.get('ratingtype')?.touched">
+                    El rating debe estar entre 1 y 5
+                </div>
+            </div>
+
+            <button type="submit" [disabled]="coffeeForm.invalid">
+                Agregar Café
+            </button>
+        </form>
+    </div>
+</body>
+</html>

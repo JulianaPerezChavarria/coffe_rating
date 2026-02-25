@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="list-container">
+        <h2>Lista de cafés</h2>
+
+        <div class="average" *ngIf="coffees.length > 0"> 
+            <strong>Rating promedio:</strong> {{ averageRating | number: '1.2-2' }}
+        </div>
+
+        <div class="coffee-grid">
+            <div *ngFor="let coffee of coffees" class="coffee-card" [class.high-rating]="coffee.rating >= 4">
+                <h3>{{ coffee.name }}</h3>
+                <p><strong>Rating:</strong> {{ coffee.rating }} / 5</p>
+                <p class="status">{{ coffee.ratingStatus }}</p>
+                <button (click)="deteleCoffee(coffee.id)" class="delete-btn">Eliminar</button>
+            </div>
+        </div>
+
+        <div *ngIf="coffees.length === 0" class="empty">No hay cafés agregados aún.</div>
+
+    </div>
+</body>
+</html>
